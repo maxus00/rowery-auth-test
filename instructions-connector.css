@@ -1,0 +1,12 @@
+[data-instructions-sender]{margin:12px 0;padding:12px;border:1px solid currentColor;border-radius:12px;color:inherit;background:transparent}
+[data-instructions-sender] summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+[data-instructions-sender] form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0}
+[data-instructions-sender] label{display:grid;gap:4px;min-width:0}
+[data-instructions-sender] input:not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box;font:inherit;padding:8px;min-height:44px}
+[data-instructions-sender] .instructions-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+[data-instructions-sender] button{min-height:44px;padding:8px 12px;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:8px;margin:0}
+[data-instructions-sender] button:disabled{opacity:.55;cursor:not-allowed}
+[data-instructions-sender] button[data-primary]{background:#315c89;color:#fff;border-color:#315c89;font-weight:bold}
+[data-instructions-sender] pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:14rem;overflow:auto;padding:8px;border:1px solid currentColor;border-radius:6px;user-select:text}
+[data-instructions-sender] [hidden]{display:none!important}
+[data-instructions-sender] label.instructions-review{display:flex;align-items:center;gap:8px;margin:10px 0}

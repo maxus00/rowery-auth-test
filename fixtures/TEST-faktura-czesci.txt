@@ -1,0 +1,5 @@
+FAKTURA CZĘŚCI - FIKCJA
+Kaseta: Przykładowy model Beta 10–52
+Łańcuch: Przykładowy model Gamma 12s
+Data: 2026-03-01
+Cena: 99 PLN

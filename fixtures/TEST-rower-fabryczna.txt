@@ -1,0 +1,8 @@
+SPECYFIKACJA FABRYCZNA - FIKCJA
+Marka: Example Cycle
+Model: Test Trail E
+Rok modelowy: 2024
+Rozmiar: L
+Materiał ramy: aluminium
+Widelec: Przykładowy model Alpha 150 mm
+Kaseta: Przykładowy model 11–50

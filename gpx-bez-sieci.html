@@ -1,0 +1,102 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src  'sha256-8lhlPOxfC77l7cx9Si7nzh5ADC9PibGUPPHWLAxPCT4='; style-src 'sha256-wGXgaw6VzxK0HCKpzRpez4thRqETiCP1rrUww9nWNno='; connect-src 'none'; worker-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Moje Rowery · prywatny podgląd GPX TEST</title><style>body{margin:0;background:#f7f5f0;color:#18120e;font:16px system-ui}main{max-width:740px;margin:auto;padding:16px}section{border:1px solid #dfd9cf;border-radius:12px;background:white;padding:12px;margin:12px 0}button,input,select{font:inherit;margin:8px 0;min-height:44px;max-width:100%;padding:8px;border:1px solid #c6bdb0;background:#fff;border-radius:9px}button{background:#ffbf2c;color:#17120e}input,select{box-sizing:border-box;width:100%}svg{display:block;background:#f4f4f1;border-radius:8px}.route-online-surface{height:420px;max-height:62vh;border:1px solid #ccc;border-radius:8px}.route-online-surface[hidden]{display:none}.muted{font-size:.92em;color:#65594a}.route-map-credit{font-size:.84em}p{overflow-wrap:anywhere}</style></head><body><main><h1>Prywatny podgląd GPX · TEST</h1><p>Odczyt wyłącznie w przeglądarce. Nie wysyłamy ani nie zapisujemy pliku, współrzędnych lub nazwy w kartotece; zamknięcie albo wyczyszczenie usuwa podgląd. Oryginał w Plikach pozostaje bez zmian.</p><p>Podgląd bez sieci: nie otwiera mapy online. Po wczytaniu strony połączenia sieciowe są zablokowane przez CSP. Możesz wyłączyć Wi-Fi, a następnie wybrać plik.</p><section><label for="file">Wybierz GPX lub TCX z Plików</label><input id="file" type="file" accept=".gpx,.tcx,application/gpx+xml,application/xml,text/xml"><select id="tracks" hidden aria-label="Wybierz trasę z pliku"></select><button id="clear" type="button">Wyczyść podgląd</button><p id="status" role="status">Wybierz plik z urządzenia (maks. 8 MB i 50 000 punktów).</p><div id="result"></div></section><p>To narzędzie nie łączy kont Bosch, nie zapisuje map offline i nie zmienia kartoteki.</p></main><script type="module">const ONLINE=false;
+const ROUTE_MAX_BYTES=8e6,ROUTE_MAX_POINTS=50000,ROUTE_MAX_RECORDS=20,ROUTE_TOTAL_POINTS=100000;
+const routeText=(v,max)=>String(v??"").trim().slice(0,max);
+const routeChild=(n,k)=>Array.from(n?.children??[]).filter(x=>x.localName===k);
+const routeFirst=(n,k)=>routeChild(n,k)[0]?.textContent?.trim()??"";
+const routeNested=(n,k)=>Array.from(n.getElementsByTagNameNS("*",k));
+const routeDate=v=>{if(!v)return "";let t=Date.parse(v);return Number.isFinite(t)?new Date(t).toISOString().slice(0,10):""};
+function routeNum(s){return s===null||s===undefined||!String(s).trim()?NaN:Number(s)}
+function routePoint(lat,lon,ele){
+ const a=routeNum(lat),b=routeNum(lon),c=routeNum(ele);
+ if(!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(a)>90||Math.abs(b)>180)return null;
+ return [a,b,Number.isFinite(c)&&Math.abs(c)<=20000?c:null];
+}
+function routePointCount(segments){return segments.reduce((n,s)=>n+s.length,0)}
+function routeSplit(points){const segs=[];let seg=[];for(const p of points){if(p)seg.push(p);else{if(seg.length>1)segs.push(seg);seg=[]}}if(seg.length>1)segs.push(seg);return segs}
+function parseLocalRouteXML(xml,Parser=globalThis.DOMParser){
+ if(typeof xml!=="string"||xml.length>ROUTE_MAX_BYTES||/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error("Nieobsługiwany lub zbyt duży plik GPS (maks. 8 MB).");
+ if(typeof Parser!=="function")throw Error("Brak lokalnego parsera XML.");
+ const doc=new Parser().parseFromString(xml,"application/xml");
+ if(doc.getElementsByTagName("parsererror").length||doc.getElementsByTagNameNS("*","parsererror").length)throw Error("Niepoprawny plik XML.");
+ const root=doc.documentElement;if(!root)throw Error("Brak dokumentu GPS.");
+ let count=0;const out=[];
+ function readPoints(nodes,read){
+  count+=nodes.length;if(count>ROUTE_MAX_POINTS)throw Error("Zbyt wiele punktów GPS (maks. 50 000 na plik).");
+  return routeSplit(nodes.map(read));
+ }
+ function add(name,kind,segments,date=""){
+  if(routePointCount(segments)<2)return;
+  if(out.length>=ROUTE_MAX_RECORDS)throw Error("Maksymalnie 20 tras na jeden plik.");
+  out.push({name:routeText(name,120)||"Trasa GPS",kind,segments,date:routeDate(date)});
+ }
+ if(root.localName==="gpx"){
+  for(const trk of routeChild(root,"trk")){
+   let stamp="",segments=[];
+   for(const seg of routeChild(trk,"trkseg")){
+    const nodes=routeChild(seg,"trkpt");if(!stamp)stamp=nodes.map(p=>routeFirst(p,"time")).find(v=>routeDate(v))||"";
+    segments.push(...readPoints(nodes,p=>routePoint(p.getAttribute("lat"),p.getAttribute("lon"),routeFirst(p,"ele"))));
+   }
+   add(routeFirst(trk,"name"),stamp?"completed":"planned",segments,stamp);
+  }
+  for(const rte of routeChild(root,"rte")){
+   const segments=readPoints(routeChild(rte,"rtept"),p=>routePoint(p.getAttribute("lat"),p.getAttribute("lon"),routeFirst(p,"ele")));
+   add(routeFirst(rte,"name"),"planned",segments);
+  }
+ }else if(root.localName==="TrainingCenterDatabase"){
+  for(const ac of routeNested(root,"Activity")){
+   if(ac.getAttribute("Sport")&&ac.getAttribute("Sport")!=="Biking")continue;
+   const segments=[];
+   for(const tr of routeNested(ac,"Track")){
+    segments.push(...readPoints(routeChild(tr,"Trackpoint"),p=>{
+     const position=routeChild(p,"Position")[0];return routePoint(routeFirst(position,"LatitudeDegrees"),routeFirst(position,"LongitudeDegrees"),routeFirst(p,"AltitudeMeters"))
+    }));
+   }
+   const stamp=routeFirst(ac,"Id")||routeChild(ac,"Lap")[0]?.getAttribute("StartTime")||"";
+   add("Aktywność TCX",routeDate(stamp)?"completed":"planned",segments,stamp);
+  }
+  for(const cr of routeNested(root,"Course")){
+   const segments=[];
+   for(const tr of routeNested(cr,"Track")){
+    segments.push(...readPoints(routeChild(tr,"Trackpoint"),p=>{
+     const pos=routeChild(p,"Position")[0];return routePoint(routeFirst(pos,"LatitudeDegrees"),routeFirst(pos,"LongitudeDegrees"),routeFirst(p,"AltitudeMeters"));
+    }));
+   }
+   add(routeFirst(cr,"Name"),"planned",segments);
+  }
+ }else throw Error("Mapy: obsługujemy GPX i TCX (FIT w przyszłości).");
+ if(!out.length)throw Error("Nie znaleziono trasy z co najmniej dwoma sąsiednimi poprawnymi punktami GPS.");
+ return out;
+}
+function sliceLocalRoute(segments,first,last){
+ const total=routePointCount(segments);if(!Number.isInteger(first)||!Number.isInteger(last)||first<1||last>total||first>=last)throw Error("Wybierz prawidłowy początek i koniec fragmentu.");
+ let offset=0,result=[];
+ for(const seg of segments){const start=Math.max(0,first-1-offset),end=Math.min(seg.length,last-offset);if(end-start>1)result.push(seg.slice(start,end).map(p=>p.slice()));offset+=seg.length}
+ if(!result.length)throw Error("Fragment nie zawiera ciągłego odcinka trasy.");return result;
+}
+function localRouteStats(segments){
+ let km=0,ascent=0,hasElev=false;const rad=Math.PI/180;
+ for(const seg of segments)for(let i=1;i<seg.length;i++){
+  const [a,b,c]=seg[i-1],[x,y,z]=seg[i];let u=Math.sin((x-a)*rad/2)**2+Math.cos(a*rad)*Math.cos(x*rad)*Math.sin((y-b)*rad/2)**2;
+  km+=6371.0088*2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,u))));
+  if(Number.isFinite(c)&&Number.isFinite(z)){hasElev=true;ascent+=Math.max(0,z-c)}
+ }
+ return {km,ascent:hasElev?ascent:null,points:routePointCount(segments)};
+}
+function routeDraw(segments,highlight=null){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 640 300");svg.setAttribute("width","100%");svg.setAttribute("role","img");svg.setAttribute("aria-label","Lokalny schemat śladu GPS, bez podkładu mapowego");
+ const all=segments.flat();if(!all.length)return svg;
+ let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;const anchor=all[0][1],scale=Math.max(.01,Math.cos(all[0][0]*Math.PI/180));
+ const project=p=>[((((p[1]-anchor+540)%360)-180)*scale),p[0]];
+ for(const p of all){const [x,y]=project(p);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y)}
+ const factor=Math.min(600/Math.max(.0000001,maxX-minX),260/Math.max(.0000001,maxY-minY)),cx=(maxX+minX)/2,cy=(maxY+minY)/2;
+ function xy(p){const [x,y]=project(p);return [320+(x-cx)*factor,150-(y-cy)*factor]}
+ function draw(list,color,width){for(const seg of list){const line=document.createElementNS("http://www.w3.org/2000/svg","polyline");const step=Math.max(1,Math.floor(seg.length/4000));line.setAttribute("points",seg.filter((_,i)=>i%step===0||i===seg.length-1).map(p=>xy(p).map(n=>n.toFixed(2)).join(",")).join(" "));line.setAttribute("fill","none");line.setAttribute("stroke",color);line.setAttribute("stroke-width",width);line.setAttribute("stroke-linecap","round");line.setAttribute("stroke-linejoin","round");svg.append(line)}}
+ draw(segments,highlight?"#9ca3af":"#ff8b38","3");if(highlight)draw(highlight,"#ff8b38","5");return svg;
+}
+
+const input=document.querySelector('#file'), choices=document.querySelector('#tracks'), out=document.querySelector('#result'), msg=document.querySelector('#status'), clear=document.querySelector('#clear');
+let tracks=[], generation=0, online=null;
+function resetView(){if(online){online.close();online=null}out.replaceChildren();}
+function show(){resetView();const t=tracks[Number(choices.value)];if(!t)return;const stats=localRouteStats(t.segments), head=document.createElement('h2'), info=document.createElement('p');head.textContent='Wczytano lokalnie: '+t.name;info.textContent=stats.km.toFixed(2).replace('.',',')+' km · '+stats.points+' punktów'+(stats.ascent===null?'':' · ↑ '+Math.round(stats.ascent)+' m');out.append(head,info,routeDraw(t.segments));if(ONLINE){online=createOnlineRouteMapControl({getSegments:()=>t.segments});out.append(online.element)}msg.textContent='Ślad odczytany na tym urządzeniu. Żaden plik nie został wysłany.';}
+input.addEventListener('change',async()=>{const v=++generation,f=input.files[0];input.value='';resetView();choices.hidden=true;choices.replaceChildren();tracks=[];if(!f)return;msg.textContent='Odczyt lokalny…';try{if(f.size>ROUTE_MAX_BYTES)throw Error('Plik przekracza 8 MB.');const text=await f.text();if(v!==generation)return;tracks=parseLocalRouteXML(text);for(const [i,t] of tracks.entries()){const o=document.createElement('option');o.value=String(i);o.textContent=t.name;choices.append(o)}choices.value='0';choices.hidden=tracks.length===1;show()}catch(e){if(v===generation)msg.textContent=e.message||'Nie udało się odczytać GPS.'}});
+choices.addEventListener('change',show);clear.addEventListener('click',()=>{++generation;resetView();tracks=[];choices.replaceChildren();choices.hidden=true;input.value='';msg.textContent='Wyczyszczono podgląd.'});window.addEventListener('pagehide',()=>{++generation;resetView();tracks=[];});</script></body></html>

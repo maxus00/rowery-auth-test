@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "bikes": [
+    {
+      "id": "a817752d-e034-4584-a16b-e170d3d09f54",
+      "name": "TEST stara kopia – rower fikcyjny",
+      "brand": "FIKCYJNA",
+      "model": "TEST A",
+      "year": "",
+      "drive": "classic",
+      "kind": "gravel",
+      "frameSize": "",
+      "color": "",
+      "catalogSku": "",
+      "serial": "",
+      "notes": "",
+      "customFields": [],
+      "documents": [
+        {
+          "id": "36cefb24-e816-4854-af20-f32ce3518476",
+          "title": "TEST potwierdzenie zakupu",
+          "kind": "Faktura",
+          "on": "",
+          "ref": "TEST-dokument.txt",
+          "note": ""
+        }
+      ],
+      "services": [],
+      "rides": [],
+      "customSlots": [],
+      "factory": [
+        {
+          "id": "e5957c4b-c12f-4139-8ccc-feeb2355cb87",
+          "slot": "cassette",
+          "state": "candidate",
+          "part": {
+            "maker": "FIKCYJNA",
+            "model": "TEST 11–34",
+            "code": "TEST-CAS-01",
+            "spec": "",
+            "parameters": [],
+            "source": {
+              "kind": "unknown",
+              "ref": "",
+              "note": ""
+            }
+          }
+        }
+      ],
+      "history": []
+    }
+  ],
+  "purchases": [],
+  "groups": []
+}

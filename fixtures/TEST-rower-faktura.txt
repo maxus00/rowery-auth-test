@@ -1,0 +1,9 @@
+FAKTURA ZAKUPU ROWERU - FIKCJA
+Marka: Example Cycle
+Model: Test Trail E
+Rok modelowy: 2024
+Rozmiar: L
+Numer ramy: TEST-ROWER-1234
+Data zakupu: 2025-03-01
+Nabywca: OSOBA FIKCYJNA
+Email: test@example.invalid

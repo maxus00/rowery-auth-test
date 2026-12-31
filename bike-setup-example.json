@@ -1,0 +1,1 @@
+{"schema":"bike-setup-1","bike":{"name":"Fikcyjny rower testowy","brand":"Przykład","model":"Test A","year":"2024","frameSize":"M","color":"","drive":"classic","kind":"gravel"},"items":[{"slot":"cassette","maker":"Przykład","model":"TEST","code":"","spec":"11–34T; 11 rzędów (fikcyjna wartość testowa)","raw":"Fikcyjny katalog"}]}
