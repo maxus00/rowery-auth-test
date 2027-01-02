@@ -1,1 +1,1 @@
-export const accountsConfig=Object.freeze({"enabled":false,"erasureEnabled":false,"testProjectConfirmed":true,"projectUrl":"https://qibhfcnxuyvyhnjkbqxv.supabase.co","publishableKey":"sb_publishable_tkLRarc2DqTxGYSJ4q36Jw_s1s0NKC_"});
+export const accountsConfig=Object.freeze({"enabled":true,"erasureEnabled":false,"testProjectConfirmed":true,"projectUrl":"https://qibhfcnxuyvyhnjkbqxv.supabase.co","publishableKey":"sb_publishable_tkLRarc2DqTxGYSJ4q36Jw_s1s0NKC_"});
