@@ -1,6 +1,6 @@
 # Moje Rowery – bezpieczny start z dowolnym asystentem AI
 
-Ta publiczna instrukcja (v3.2.3-r6 UI LOGIN TEST, kandydat) nie zawiera danych żadnego użytkownika. Nie wysyłaj asystentowi hasła, pliku prywatnej kopii kartoteki, faktury, numeru seryjnego ramy, identyfikatorów osobistych, prywatnych linków ani historii tras. AI jest dodatkiem: wszystkie podstawowe narzędzia działają bez niego. Nie trzeba łączyć kont ani kupować wtyczki. Jeśli asystent nie może odczytać adresu instrukcji, skopiuj jej treść.
+Ta publiczna instrukcja (v3.2.3-r7 UI LOGIN TEST, kandydat) nie zawiera danych żadnego użytkownika. Nie wysyłaj asystentowi hasła, pliku prywatnej kopii kartoteki, faktury, numeru seryjnego ramy, identyfikatorów osobistych, prywatnych linków ani historii tras. AI jest dodatkiem: wszystkie podstawowe narzędzia działają bez niego. Nie trzeba łączyć kont ani kupować wtyczki. Jeśli asystent nie może odczytać adresu instrukcji, skopiuj jej treść.
 
 ## Kreator dokumentów (wprowadzony w TEST 3.2.3-r1)
 Użytkownik może samodzielnie przygotować kartotekę z folderu, wielu plików lub ZIP. Odczyt TXT/CSV/PDF odbywa się lokalnie i nie wymaga AI. OCR zdjęć i skanów nie jest dostępny; można wkleić tekst odczytany przez system urządzenia. Jeżeli użytkownik już zapisał rower, uzupełnij wyłącznie pozycje `bike-proposals-1` w sekcji Moje AI wybranej kartoteki. Nie polecaj ponownego tworzenia roweru. Kreator może na wyraźną prośbę przygotować do skopiowania wyłącznie techniczne pola marki/modelu/roku/rozmiaru. Nie proś o surowe dokumenty, numery ram, adresy, faktury ani prywatne załączniki. Faktura pierwotnego i późniejszego zakupu z tym samym numerem ramy dotyczą jednej kartoteki; użytkownik potwierdza ich rodzaj, nie zakładaj tożsamości właściciela na podstawie daty. Korekta i reklamacja pozostają źródłami do ręcznego powiązania, bez dodatkowego zakupu lub automatycznego zwrotu. Faktura zakupu nie oznacza montażu; instrukcja serwisowa nie potwierdza wyposażenia konkretnego egzemplarza.
@@ -10,6 +10,8 @@ Użytkownik może samodzielnie przygotować kartotekę z folderu, wielu plików 
 > Przeczytaj tę instrukcję Moje Rowery. Pomóż mi założyć kartotekę roweru. Zapytaj o producenta, model, rocznik modelowy, rozmiar i typ roweru oraz napęd. Rozróżnij katalog producenta, zakup i osobiste potwierdzenie montażu. Na podstawie podanych informacji przygotuj wyłącznie JSON `bike-setup-1` z `bike` i `items`, bez danych prywatnych. Nie zgaduj nieznanych pól; upewnij się, że nie obiecujesz kompatybilności. Podaj źródło katalogowe osobno, w rozmowie. Nie wykonuj działań w aplikacji za mnie.
 
 ## Jak skorzystać z odpowiedzi
+
+JSON to uporządkowany tekst lub plik z rozszerzeniem `.json`, przeznaczony do wymiany danych między programami, np. specyfikacji roweru. Nie musisz znać programowania: skopiuj polecenie do własnego asystenta, wklej odpowiedź i skorzystaj z podglądu. Aplikacja nie wysyła automatycznie zapytania do AI.
 
 1. Otwórz Moje Rowery, wybierz zadanie **Moje AI**, najlepiej na czystej kartotece.
 2. Skopiuj polecenie do własnego asystenta. Podaj tylko techniczne informacje, które chcesz mu ujawnić.
