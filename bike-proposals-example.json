@@ -1,0 +1,13 @@
+{
+  "schema": "bike-proposals-1",
+  "items": [
+    {
+      "slot": "chain",
+      "maker": "Przykład",
+      "model": "TEST",
+      "code": "",
+      "spec": "11 rzędów – wartość fikcyjna do weryfikacji",
+      "raw": "Fikcyjny przykład katalogowy"
+    }
+  ]
+}

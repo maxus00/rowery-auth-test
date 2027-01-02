@@ -1,6 +1,6 @@
 # Moje Rowery – bezpieczny start z dowolnym asystentem AI
 
-Ta publiczna instrukcja (v3.2.3-r7 UI LOGIN TEST, kandydat) nie zawiera danych żadnego użytkownika. Nie wysyłaj asystentowi hasła, pliku prywatnej kopii kartoteki, faktury, numeru seryjnego ramy, identyfikatorów osobistych, prywatnych linków ani historii tras. AI jest dodatkiem: wszystkie podstawowe narzędzia działają bez niego. Nie trzeba łączyć kont ani kupować wtyczki. Jeśli asystent nie może odczytać adresu instrukcji, skopiuj jej treść.
+Ta publiczna instrukcja (v3.2.3-r9 UI LOGIN TEST, kandydat) nie zawiera danych żadnego użytkownika. Nie wysyłaj asystentowi hasła, pliku prywatnej kopii kartoteki, faktury, numeru seryjnego ramy, identyfikatorów osobistych, prywatnych linków ani historii tras. AI jest dodatkiem: wszystkie podstawowe narzędzia działają bez niego. Nie trzeba łączyć kont ani kupować wtyczki. Jeśli asystent nie może odczytać adresu instrukcji, skopiuj jej treść.
 
 ## Kreator dokumentów (wprowadzony w TEST 3.2.3-r1)
 Użytkownik może samodzielnie przygotować kartotekę z folderu, wielu plików lub ZIP. Odczyt TXT/CSV/PDF odbywa się lokalnie i nie wymaga AI. OCR zdjęć i skanów nie jest dostępny; można wkleić tekst odczytany przez system urządzenia. Jeżeli użytkownik już zapisał rower, uzupełnij wyłącznie pozycje `bike-proposals-1` w sekcji Moje AI wybranej kartoteki. Nie polecaj ponownego tworzenia roweru. Kreator może na wyraźną prośbę przygotować do skopiowania wyłącznie techniczne pola marki/modelu/roku/rozmiaru. Nie proś o surowe dokumenty, numery ram, adresy, faktury ani prywatne załączniki. Faktura pierwotnego i późniejszego zakupu z tym samym numerem ramy dotyczą jednej kartoteki; użytkownik potwierdza ich rodzaj, nie zakładaj tożsamości właściciela na podstawie daty. Korekta i reklamacja pozostają źródłami do ręcznego powiązania, bez dodatkowego zakupu lub automatycznego zwrotu. Faktura zakupu nie oznacza montażu; instrukcja serwisowa nie potwierdza wyposażenia konkretnego egzemplarza.
@@ -13,10 +13,10 @@ Użytkownik może samodzielnie przygotować kartotekę z folderu, wielu plików 
 
 JSON to uporządkowany tekst lub plik z rozszerzeniem `.json`, przeznaczony do wymiany danych między programami, np. specyfikacji roweru. Nie musisz znać programowania: skopiuj polecenie do własnego asystenta, wklej odpowiedź i skorzystaj z podglądu. Aplikacja nie wysyła automatycznie zapytania do AI.
 
-1. Otwórz Moje Rowery, wybierz zadanie **Moje AI**, najlepiej na czystej kartotece.
-2. Skopiuj polecenie do własnego asystenta. Podaj tylko techniczne informacje, które chcesz mu ujawnić.
-3. Wklej JSON odpowiedzi do pola „Propozycje JSON” i wybierz **Sprawdź i pokaż propozycje**. Użyj podglądu, nie kodu programowania.
-4. Zaznacz tylko właściwe proponowane części. Wybierz **Sprawdź dane i dodaj rower**, popraw pola, a dopiero potem **Potwierdź i dodaj**. Powstaje nowy odrębny rower, a wybrane części są propozycjami fabrycznymi – nie zapisami montażu.
+1. Otwórz Moje rowery → Więcej narzędzi → **Moje AI** lub **? Instrukcja → Moje AI**. Bez roweru panel przygotowuje nową kartotekę; z wybranym rowerem przygotowuje propozycje części do tej jednej kartoteki.
+2. Wybierz **Skopiuj polecenie do AI**, samodzielnie otwórz wybranego asystenta, wklej polecenie. Podaj tylko publiczne dane techniczne, które chcesz mu ujawnić. Program nie wysyła automatycznie danych do AI.
+3. Wklej JSON odpowiedzi do pola „Propozycje danych roweru z AI” i wybierz **Sprawdź i pokaż propozycje**. Użyj podglądu, nie kodu programowania.
+4. Zaznacz tylko właściwe proponowane części. Dla nowej kartoteki wybierz **Sprawdź dane i dodaj rower**, popraw pola, a potem **Potwierdź i dodaj**. Dla istniejącego roweru wybierz **Dodaj zaznaczone jako propozycje fabryczne**. Nie twórz drugiego roweru. Propozycje nie są zapisami montażu.
 5. W aplikacji sam potwierdź rzeczywisty montaż na konkretnym rowerze. Nie traktuj roku faktury jako rocznika modelu, katalogu jako dowodu po numerze ramy ani zamówienia jako dowodu montażu.
 
 ## Format dla nowej kartoteki `bike-setup-1`
@@ -33,11 +33,15 @@ Wartości nieznane: pusty tekst, `drive:"unknown"`, `kind:"unknown"`. `name` jes
 
 ## Istniejący rower: `bike-proposals-1`
 
-Dla roweru już założonego nie twórz drugiej kartoteki. Wybierz właściwy rower, Moje AI, przekaż asystentowi tylko publiczne dane techniczne i wykorzystaj format:
+Dla roweru już założonego nie twórz drugiej kartoteki. Wybierz właściwy rower, Moje AI, przekaż asystentowi tylko publiczne dane techniczne i wykorzystaj format. Linki przykładu i dozwolonych pól w panelu są dopasowane do kontekstu: bike-proposals-example.json i bike-proposals.schema.json dla istniejącego roweru, bike-setup-example.json i bike-setup.schema.json dla nowej kartoteki. Nie podawaj innych identyfikatorów niż dostępne w poleceniu dla wybranego roweru.
 
 ```json
 {"schema":"bike-proposals-1","items":[{"slot":"chain","maker":"","model":"","code":"","spec":"11 rzędów – przykład","raw":""}]}
 ```
+
+## Komputer, tablet i telefon
+
+Pierwszą specyfikację i pracę z dokumentami wygodniej przygotować na komputerze; kolejne przeglądy, części i jazdy można obsługiwać na telefonie lub tablecie. Prywatna synchronizacja na uprawnionym koncie po włączeniu obejmuje ograniczoną projekcję kartoteki: markę/model/rok, wybrane dane techniczne, producenta/model/kod części, stany i daty operacji. Nie jest pełną kopią szczegółowych opisów części, notatek, numeru ramy, nazw własnych, dostawców, kosztów ani treści dokumentów. Nie obiecuj synchronizacji lokalnych oryginałów, kopii plików, zdjęć, śladów GPS, GPX/TCX ani logotypów. Podsumowania jazd (data, dystans, czas) wyłącznie po odrębnej zgodzie. Gość ma dane lokalne. Stan potwierdza panel Moje konto.
 
 ## Sprawdź aktualizację
 
@@ -58,7 +62,7 @@ W **? Instrukcja** opcjonalne „Sprawdź w instrukcjach · TEST” otwiera prot
 - Może pomóc odczytać wybrane dane katalogowe, wyjaśnić standardy, przygotować techniczne propozycje i listę parametrów do sprawdzenia. Rozróżnia wariant producenta od części potwierdzonej i proponuje źródło.
 - Nie może odzyskać hasła, synchronizować, logować się jako użytkownik, publikować faktury, usuwać danych ani przyjmować zapewnienia o kompatybilności bez weryfikacji. Nie ma połączenia API z prywatną kartoteką. Użytkownik kontroluje wszystkie operacje.
 - Dokumenty PDF/TXT można odczytać lokalnie w aplikacji bez udziału zewnętrznego AI. Złożone skany mogą wymagać OCR po stronie użytkownika.
-- Dane konta synchronizują się jako prywatne po uruchomieniu funkcji. Aktywności i logotypy pozostają lokalne; w trybie gościa całość pozostaje lokalna. Zaawansowana kopia JSON jest zawsze prywatna.
+- Dane konta synchronizują się jako prywatne po uruchomieniu funkcji. Aktywności i logotypy pozostają lokalne; w trybie gościa całość pozostaje lokalna. Zaawansowana kopia kartoteki (.json) jest zawsze prywatna.
 
 ## Dozwolone identyfikatory części
 - frame – Rama
