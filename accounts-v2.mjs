@@ -250,7 +250,7 @@ export function mountHobbyAccounts({app,mount,config,createClient,bridge,storage
  if(!document||!mount||typeof mount.append!=='function')throw new Error('Brak miejsca na panel konta.');
  const D=document,W=window,el=(tag,txt=null,attrs={})=>{const n=D.createElement(tag);if(txt!==null)n.textContent=String(txt);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
  const root=el('section',null,{'class':'hobby-account-v2','aria-label':'Moje konto'}),summary=el('div'),status=el('p','Gość • zapis lokalny',{'role':'status','aria-live':'polite','class':'hobby-v2-status'}),controls=el('div',null,{'class':'hobby-v2-actions'}),work=el('section',null,{'class':'hobby-v2-work','aria-label':'Szczegóły działania'}),error=el('p','',{'role':'alert','class':'hobby-v2-inline-error'});
- root.append(el('h2','Moje konto'),summary,status,error,controls,work);work.hidden=true;mount.append(root);
+ root.append(el('h2','Moje konto'),status,summary,error,controls,work);work.hidden=true;mount.append(root);
  // No dynamic style or HTML injection. Prefer app stylesheet; basic scoped native controls still work.
  let profile=null,identity=null,authBusy=false,disposed=false,screen=0,sessionState='guest',syncState={mode:'guest',text:'Gość • zapis lokalny'},guestCandidate=[],listeners=new Set(),lastControlKey='',termsVerified=false,privacyBusy=false,privacyPending=null,erasedIdentity=null;
  const profileView=()=>profile?{...clone(profile),communityReady:communityAllowed()}:null;
