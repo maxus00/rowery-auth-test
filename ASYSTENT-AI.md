@@ -1,6 +1,6 @@
 # Moje Rowery – bezpieczny start z dowolnym asystentem AI
 
-Ta publiczna instrukcja (v3.2.3-r4 UI LOGIN TEST, kandydat) nie zawiera danych żadnego użytkownika. Nie wysyłaj asystentowi hasła, pliku prywatnej kopii kartoteki, faktury, numeru seryjnego ramy, identyfikatorów osobistych, prywatnych linków ani historii tras. AI jest dodatkiem: wszystkie podstawowe narzędzia działają bez niego. Nie trzeba łączyć kont ani kupować wtyczki. Jeśli asystent nie może odczytać adresu instrukcji, skopiuj jej treść.
+Ta publiczna instrukcja (v3.2.3-r5 UI LOGIN TEST, kandydat) nie zawiera danych żadnego użytkownika. Nie wysyłaj asystentowi hasła, pliku prywatnej kopii kartoteki, faktury, numeru seryjnego ramy, identyfikatorów osobistych, prywatnych linków ani historii tras. AI jest dodatkiem: wszystkie podstawowe narzędzia działają bez niego. Nie trzeba łączyć kont ani kupować wtyczki. Jeśli asystent nie może odczytać adresu instrukcji, skopiuj jej treść.
 
 ## Kreator dokumentów (wprowadzony w TEST 3.2.3-r1)
 Użytkownik może samodzielnie przygotować kartotekę z folderu, wielu plików lub ZIP. Odczyt TXT/CSV/PDF odbywa się lokalnie i nie wymaga AI. OCR zdjęć i skanów nie jest dostępny; można wkleić tekst odczytany przez system urządzenia. Jeżeli użytkownik już zapisał rower, uzupełnij wyłącznie pozycje `bike-proposals-1` w sekcji Moje AI wybranej kartoteki. Nie polecaj ponownego tworzenia roweru. Kreator może na wyraźną prośbę przygotować do skopiowania wyłącznie techniczne pola marki/modelu/roku/rozmiaru. Nie proś o surowe dokumenty, numery ram, adresy, faktury ani prywatne załączniki. Faktura pierwotnego i późniejszego zakupu z tym samym numerem ramy dotyczą jednej kartoteki; użytkownik potwierdza ich rodzaj, nie zakładaj tożsamości właściciela na podstawie daty. Korekta i reklamacja pozostają źródłami do ręcznego powiązania, bez dodatkowego zakupu lub automatycznego zwrotu. Faktura zakupu nie oznacza montażu; instrukcja serwisowa nie potwierdza wyposażenia konkretnego egzemplarza.
@@ -37,9 +37,15 @@ Dla roweru już założonego nie twórz drugiej kartoteki. Wybierz właściwy ro
 {"schema":"bike-proposals-1","items":[{"slot":"chain","maker":"","model":"","code":"","spec":"11 rzędów – przykład","raw":""}]}
 ```
 
+## Tryb Pro widoku
+
+Przycisk **Pro: wył. / Pro: wł.** obok nazwy aplikacji przełącza dotychczasowy kompaktowy lub pełny widok szczegółów. Nie zmienia konta, planu, uprawnień ani synchronizacji. Podstawowe funkcje są dostępne w obu widokach. Preferencja jest zapamiętywana tylko na wyraźne życzenie w ustawieniach prywatności.
+
 ## Moje konto — zamknięty TEST
 
-Sekcja **Moje konto** pokazuje bieżący stan synchronizacji bezpośrednio pod nagłówkiem. **Zaloguj się przez Google (TEST)** jest dostępne wyłącznie w zatwierdzonym środowisku testowym dla uprawnionego konta; używaj fikcyjnych danych. W **Ustawienia konta** wybierz **Sprawdź synchronizację**. Jeśli pojawi się konflikt, wybierz **Uzgodnij zmienione pozycje** i porównaj wersje. Zawsze świadomie zatwierdzaj przeniesienie danych gościa. **Wyloguj** kończy sesję; dane lokalne mogą pozostać.
+Przycisk **Moje konto** w nagłówku rozwija jeden panel konta; pod jego nagłówkiem widoczna jest dostępna nazwa profilu (lub adres e-mail), a następnie jeden bieżący stan synchronizacji. Przyciski **Ustawienia konta ▾** oraz **Wyloguj** są w jednym wierszu, ustawienia rozwijają się pod nim. Normalnie panel pozostaje zwinięty. Nowe ostrzeżenie rozwinie panel; po jego ręcznym zwinięciu widoczna pozostanie informacja „Moje konto · uwaga”. **Zaloguj się przez Google (TEST)** jest dostępne wyłącznie w zatwierdzonym środowisku testowym dla uprawnionego konta; używaj fikcyjnych danych. W **Ustawienia konta** wybierz **Sprawdź synchronizację**. Jeśli pojawi się konflikt, wybierz **Uzgodnij zmienione pozycje** i porównaj wersje. Zawsze świadomie zatwierdzaj przeniesienie danych gościa. **Wyloguj** kończy sesję; dane lokalne mogą pozostać.
+
+W **? Instrukcja** opcjonalne „Sprawdź w instrukcjach · TEST” otwiera prototyp przygotowania jawnego zapytania. Nie jest obecne w głównym widoku i nie przesyła niczego automatycznie.
 
 ## Co AI może, a czego nie może
 
