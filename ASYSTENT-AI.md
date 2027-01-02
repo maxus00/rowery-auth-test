@@ -1,6 +1,6 @@
 # Moje Rowery – bezpieczny start z dowolnym asystentem AI
 
-Ta publiczna instrukcja (v3.2.3-r5 UI LOGIN TEST, kandydat) nie zawiera danych żadnego użytkownika. Nie wysyłaj asystentowi hasła, pliku prywatnej kopii kartoteki, faktury, numeru seryjnego ramy, identyfikatorów osobistych, prywatnych linków ani historii tras. AI jest dodatkiem: wszystkie podstawowe narzędzia działają bez niego. Nie trzeba łączyć kont ani kupować wtyczki. Jeśli asystent nie może odczytać adresu instrukcji, skopiuj jej treść.
+Ta publiczna instrukcja (v3.2.3-r6 UI LOGIN TEST, kandydat) nie zawiera danych żadnego użytkownika. Nie wysyłaj asystentowi hasła, pliku prywatnej kopii kartoteki, faktury, numeru seryjnego ramy, identyfikatorów osobistych, prywatnych linków ani historii tras. AI jest dodatkiem: wszystkie podstawowe narzędzia działają bez niego. Nie trzeba łączyć kont ani kupować wtyczki. Jeśli asystent nie może odczytać adresu instrukcji, skopiuj jej treść.
 
 ## Kreator dokumentów (wprowadzony w TEST 3.2.3-r1)
 Użytkownik może samodzielnie przygotować kartotekę z folderu, wielu plików lub ZIP. Odczyt TXT/CSV/PDF odbywa się lokalnie i nie wymaga AI. OCR zdjęć i skanów nie jest dostępny; można wkleić tekst odczytany przez system urządzenia. Jeżeli użytkownik już zapisał rower, uzupełnij wyłącznie pozycje `bike-proposals-1` w sekcji Moje AI wybranej kartoteki. Nie polecaj ponownego tworzenia roweru. Kreator może na wyraźną prośbę przygotować do skopiowania wyłącznie techniczne pola marki/modelu/roku/rozmiaru. Nie proś o surowe dokumenty, numery ram, adresy, faktury ani prywatne załączniki. Faktura pierwotnego i późniejszego zakupu z tym samym numerem ramy dotyczą jednej kartoteki; użytkownik potwierdza ich rodzaj, nie zakładaj tożsamości właściciela na podstawie daty. Korekta i reklamacja pozostają źródłami do ręcznego powiązania, bez dodatkowego zakupu lub automatycznego zwrotu. Faktura zakupu nie oznacza montażu; instrukcja serwisowa nie potwierdza wyposażenia konkretnego egzemplarza.
@@ -36,6 +36,10 @@ Dla roweru już założonego nie twórz drugiej kartoteki. Wybierz właściwy ro
 ```json
 {"schema":"bike-proposals-1","items":[{"slot":"chain","maker":"","model":"","code":"","spec":"11 rzędów – przykład","raw":""}]}
 ```
+
+## Sprawdź aktualizację
+
+Przycisk w nagłówku sprawdza na życzenie publiczny manifest tej aplikacji TEST. Nie wysyła kartoteki ani danych konta, nie przeładowuje strony i nie czyści danych. Jeśli dostępna jest nowsza wersja, zapisz pracę i odśwież stronę ręcznie.
 
 ## Tryb Pro widoku
 
@@ -117,6 +121,7 @@ W **? Instrukcja** opcjonalne „Sprawdź w instrukcjach · TEST” otwiera prot
 - other – Inne / do ustalenia
 
 ## Nowa nawigacja 3.1
+Wybór głównej sekcji lub jej kafla podrzędnego zmienia aktywny panel i podświetlenie, pozostawiając przewijanie użytkownikowi. Jawny odnośnik do konkretnej części, historii lub dokumentu może nadal przewinąć do wybranego obiektu.
 Cztery sekcje: Moje rowery, Serwis, Zakupy i warsztat, Aktywności. W Moje rowery: Rower i części, Oś czasu i Dokumenty. Przy dodawaniu oznacz charakterystykę (materiał ramy, koła przód/tył, skok przód/tył, geometria zależna od ustawień). Format `bike-setup-1` pozostaje zgodny z wcześniejszą instrukcją; dodatkowe parametry wpisz w kartotece ręcznie. Nie wpisuj skoku tłoka dampera jako skoku tylnego koła. Wariant podstawowy jest propozycją, nie potwierdzeniem montażu. Dokument źródłowy przechowuj lokalnie, odnośnik powiąż jawnie; stare faktury wprowadzaj jako historię, nie jako dzisiejszy montaż. Ślady GPS i pliki pozostają poza serwerem, eksport GPX lub ZIP zatwierdza użytkownik. Pobierany GPX zawiera geometrię, wysokości i nazwę, nie daty, czasy i notatki; zachowaj źródłowy plik. Edycja istniejącego szlaku zastępuje jego zapis; aby zachować całość, wczytaj oryginał jako nowy szlak. Podsumowania jazd oraz ślady GPS importuje się oddzielnie.
 
 
